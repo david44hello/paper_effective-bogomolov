@@ -1,7 +1,8 @@
 # Effective Bogomolov Conjecture Proved for Every Abelian Variety, up to Logarithms
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v201` (December 17, 2026)
+**Release:** `v201` (December 17, 2026)  
+**Zenodo Concept DOI:** [10.5281/zenodo.25319068](https://doi.org/10.5281/zenodo.25319068)
 
 This repository contains the frozen manuscript (`v201`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Effective Bogomolov Conjecture Proved for Every Abelian Variety, up to Logarithms*.
 

@@ -1,0 +1,564 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Effective Bogomolov Conjecture Proved for Every Abelian Variety, up to Logarithms},
+  pdfauthor={Dave Goel}
+}
+
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem*{thmone}{Theorem 1}
+\newtheorem*{thmtwo}{Theorem 2}
+\newtheorem*{propfiveone}{Proposition 5.1}
+\newtheorem*{lemsevenone}{Lemma 7.1}
+
+\title[Effective Bogomolov up to logarithms]{Effective Bogomolov Conjecture Proved for Every Abelian Variety, up to Logarithms}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11G50; Secondary 11G10, 14G40, 14K15}
+\keywords{effective Bogomolov conjecture, essential minimum, N\'eron--Tate height, abelian varieties, tori, Frobenius, Verschiebung}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Let $A$ be an abelian variety over a number field. The effective Bogomolov problem asks how small the essential minimum of the N\'eron--Tate height can be on a subvariety $V$ of $A$ that is not a translate of an abelian subvariety. Galateau proved a lower bound with a logarithmic loss for transverse $V$, assuming that $A$ has ordinary reduction at a set of primes of positive density. We remove this hypothesis. For every $A$ and every proper transverse irreducible subvariety $V$, the essential minimum is at least $c/(\delta\,(\log(3+\delta))^{C})$, where $\delta$ is the geometric obstruction index of $V$ and $c,C>0$ are effective constants depending only on $A$ and its polarization. In particular the conjectured exponent $1/\operatorname{codim}V$ in the degree of $V$ holds up to logarithms. More generally, let $V$ be an irreducible subvariety of $A\times\mathbb{G}_m^b$ that is proper in the smallest translate $H$ of a connected algebraic subgroup containing it. Then the essential minimum of the sum of the canonical and Weil heights is at least $c/(\delta_H(V)\,(\log(3+\deg H\cdot\max(1,\delta_H(V))))^{C})$, so the degree of the varying translate $H$ enters the numerator. We also bound the weighted degree of the closure of all sufficiently small points on any set cut out by forms of bounded degree. The proof factors multiplication by a good prime through relative Frobenius and uses the whole finite kernel of Verschiebung on the stabilizer, counted with its scheme length even when it has a single geometric point. Elementary steps of the proofs are verified in Lean.\footnotemark
+\end{abstract}
+\footnotetext{Lean 4 checks selected steps of the proofs: the numerical steps that close the proof of (18) in Section 7 and the cut in Section 8.1, the algebra of (13) from its local data, the choice of the prime in Section 6.3, and the degree bookkeeping of Section 8.2. The geometric inputs, including Proposition 5.1, are not formalized, so Theorems 1 and 2 are not proved in Lean. Checked with lake comparator and, separately, with nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_effective-bogomolov}}
+
+\section{Introduction}
+
+\begin{itemize}
+\tightlist
+\item
+  For every abelian variety we give a lower bound for the essential minimum of a proper transverse subvariety in terms of its geometric obstruction alone. The rank estimate holds at every allowed prime of good reduction without a density condition on the ordinary ones.
+\item
+  In a product with a torus we give a uniform version inside the smallest translate containing the subvariety. The degree of that translate enters the numerator in the degree bound.
+\item
+  We bound the sum of the degrees of the components of the closure of the small points, with a weight depending on the dimension of each component. This also gives a count outside all positive-dimensional translates contained in a given set.
+\end{itemize}
+
+For example, on a transverse curve of degree \(d\) in a fixed abelian threefold, the degree bound has the factor \(d^{-1/2}\). If that curve instead lies in a translate of an abelian surface of degree \(D\) and generates the surface by differences, the factor is \(D/d\). Both estimates have a logarithmic loss. If a curve in the first example lies on a divisor of bounded degree, our obstruction estimate gives a positive lower bound independent of the degree of the curve.
+
+\subsection{Notation and result}
+
+Let \(A\) be an abelian variety of dimension \(a\) over a number field and \(\mathcal L\) a fixed symmetric ample line bundle. Allow \(a=0\). Set
+\[
+ G=A\times\mathbb G_m^b,\qquad P=A\times(\mathbb P^1)^b,\qquad
+ g=a+b,\qquad \mathcal M=\mathcal L\boxtimes\mathcal O(1)\boxtimes\cdots\boxtimes\mathcal O(1).
+\]
+All subvarieties, points and degrees in the theorem are geometric over the algebraic closure. For a closed subset of \(G\) take the degree of its closure in \(P\) with respect to \(\mathcal M\). Use reduced structures and add the degrees of the components for a pure-dimensional set. For \(x=(x_A,x_1,\ldots,x_b)\) put
+\[
+ h(x)=\widehat h_{\mathcal L}(x_A)+\sum_{i=1}^b h_{\mathrm{Weil}}(x_i),
+ \qquad
+ \mu(V)=\inf\{u:\{x\in V:h(x)\le u\}\text{ is Zariski dense in }V\},
+\]
+where the Weil heights are logarithmic and absolute. A translate will mean a coset of a connected algebraic subgroup, with no condition on the translating point. We use additive notation for the group, also writing torus powers explicitly.
+
+Let \(V\) be nonempty, irreducible and closed in \(G\). There is a unique smallest translate \(H\) of a connected closed algebraic subgroup containing \(V\). Indeed take a translate of least dimension. The intersection with any other such translate containing \(V\) is a finite union of translates of the connected intersection subgroup. By irreducibility one contains \(V\) and minimality gives the assertion. Write \(u=\dim H\), \(D=\deg H\). If \(V\subsetneq H\), define
+\[
+ \delta=\delta_H(V)=\min_{V\subset Z\subsetneq H}
+       \left(\frac{\deg Z}{D}\right)^{1/(u-\dim Z)} .                 \tag{1}
+\]
+Here \(Z\) runs through equidimensional closed sets, including \(V\). The minimum exists by integrality of the degrees and finiteness of the set of dimensions. In particular \(\delta\ge D^{-1}\). The condition \(V\subsetneq H\) excludes precisely translates of connected algebraic subgroups. In particular it excludes points.
+
+\begin{thmone}
+
+There are effective constants \(c,C>0\) depending only on the fixed polarized ambient product such that
+\[
+       \mu(V)\ \ge\ \frac{c}{\delta\,\bigl(\log(3+D\max(1,\delta))\bigr)^C}
+                    \qquad (V\subsetneq H).                         \tag{2}
+\]
+\end{thmone}
+
+For \(e=u-\dim V\) it follows that
+\[
+       \mu(V)\ \ge\ c\,\left(\frac{D}{\deg V}\right)^{1/e}
+                     \bigl(\log(3+D+\deg V)\bigr)^{-C}.              \tag{3}
+\]
+Indeed \(\delta\le(\deg V/D)^{1/e}\) and \(D\max(1,\delta)\le D+\deg V\). For fixed ambient \(G=H\) this gives the exponent \(1/\operatorname{codim}_G V\) up to a logarithmic factor for every proper transverse \(V\), meaning that no proper translate contains \(V\). In this case the factor in (2) depends only on the geometric obstruction. The comparisons with the alternative hypersurface and degree-root definitions are given in \S{}2. No assertion is made of an inverse bound with the logarithm removed, a bound for points in terms of field degree, or a theorem for nonsplit extensions of abelian varieties by tori.
+
+\subsection{Precedents}
+
+Ullmo \cite{Ull} proved the qualitative Bogomolov theorem for curves of genus at least two in their Jacobians. Zhang \cite{Zh98} proved it for subvarieties of abelian varieties. For the almost split setting and its relation to Mordell--Lang see Poonen \cite{Poo}. In tori, Amoroso--David \cite[\S{}1.1 and Theorem 1.4]{AD} obtain a geometric obstruction bound up to logarithms. Amoroso--Viada \cite[\S{}\S{}2--4]{AV09} also control exceptional sets. The interpolation determinant and the comparison of Hilbert functions in that work are important antecedents. For the distinction from the arithmetic problem over the rationals and further use of Hilbert estimates see \cite[pp. 356--358 and \S{}3]{AV12}. We do not claim an improvement of the toric constants.
+
+David--Philippon \cite[Theorem 1.1]{DP} give an unconditional explicit lower bound with a different degree exponent for nontranslates in principally polarized abelian varieties, using the height of the sixteenth tensor power of the principal polarization. Galateau \cite[Theorem 1.1 and remark, pp. 778--779]{Gal} obtains inverse geometric obstruction with a logarithmic loss in \(\deg V\) for transverse varieties under positive density of ordinary primes. His Proposition 4.1 compares restrictions with multiplicities to restrictions on translates by torsion in the kernel of reduction. Theorem 1 here removes the reduction hypothesis and uses the obstruction inside the logarithm as well. For the formulation allowing an arbitrarily small power loss and the gain from the minimal translate see Checcoli--Veneziano--Viada \cite[pp. 892--893, Theorems 1.3 and 1.4]{CVV}.
+
+For the normalized obstruction (1) compare Carrizosa \cite[p. 1220]{Car} in the relative Lehmer problem for points and the formulation for varieties in R\'emond \cite[\S{}3(d), Theorem 3.7 and the closing paragraph of that subsection]{Rem}. In the separate abelian and toric settings R\'emond already explains how a bound logarithmic in the transverse obstruction would give a relative bound with the degree of the smallest translate inside the logarithm. In our geometric notation the conclusion of his closing observation has the form \(\delta(\log(3D^2\delta))^\kappa\mu(V)\ge c'\). Its logarithm is comparable to that in (2), since \(D\max(1,\delta)\le D^2\delta\le (D\max(1,\delta))^2\) by \(\delta\ge D^{-1}\). See also \cite[Definition 3.1 and discussion of Theorem 3.3]{Rem} for the distinction between weak and full geometric Dobrowolski estimates. In the abelian case (2) gives the full geometric estimate there by absorbing a power of the logarithm into any prescribed positive power of the obstruction. This is the case of transversality against \textbf{all} translates.
+
+\subsection{How the argument works}
+
+The endomorphism \(f_p\) used below multiplies the abelian coordinate by \(p\) and raises torus coordinates to \(p^2\). For an \(r\)-dimensional variety with stabilizer of dimension \(s\), the image degree typically grows by \(p^{2(r-s)}\). We prove that in the presence of dense small points, the dimension of restrictions on the image in a suitable range grows at most as \(p^{r-s}\) times logarithmic factors. The missing exponent \(s\) in the latter estimate is necessary even when the variety under consideration is an auxiliary component.
+
+At every allowed prime we factor \(f_p\) through relative Frobenius. Galateau \cite[\S{}3.2, Lemma 3.1]{Gal} uses ordinarity to bound the formal parameters at a \(p\)-torsion point reducing to zero by \(|t_i(P)|_w\le p^{-1/p}\). The order of vanishing of multiplication by \(p\) on the special formal group matters here. For example, in height two over an unramified base the first unit coefficient of the elliptic multiplication series occurs in degree \(p^2\). The Newton polygon then gives valuation \(1/(p^2-1)\) for each nonzero formal \(p\)-torsion parameter, too small for that estimate.
+
+In (13) we count independent multiples of a module of pullbacks using the length of the scheme \(J=\ker V_{B_S}\) on the reduced neutral component \(B_S\) of the special abelian stabilizer. Its length is \(p^{\dim B_S}\) even when it has only one geometric point. On the torus we use characters and move the independence argument to the generic fibre. We obtain equations modulo the rational prime, including at ramified points. Homogeneous powers improve their precision. The lifts enter only through local integral changes of basis, so the single global determinant carries no height cost for their coefficients or field of definition.
+
+Two successive choices of a component at separated degrees allow for an increase of dimension after multiplication. To treat a varying minimal translate we work on the entire inverse image under an auxiliary isogeny, organizing the components by its kernel. Section 8 also bounds the degrees of the translates covering all sufficiently small points of a set given by equations, including the number of isolated small points.
+
+\section{Geometry of the product}
+
+\subsection{Embedding, translations and the ground field}
+
+Replace \(\mathcal L\) by a fixed high power to use a normally generated very ample bundle, keeping our notation. For instance take a very ample power and then a Veronese high enough that all positive degrees of the new section ring are obtained by restriction of forms in the old embedding, by Serre vanishing for the ideal sheaf. The ambient bundle on \(P\) is normally generated too by the tensor product description of sections and the Segre embedding. Write \(P\hookrightarrow\mathbb P^N\) for its embedding. This change costs only fixed factors in (2). Indeed the height increases by at most the power chosen, and all degrees change by factors between one and that power to the \(g\)th power by nonnegativity of mixed intersections of the nef factors. Thus all degree ratios, their relevant roots, their minima and the logarithms in (2) change by bounded factors in either direction.
+
+We recall the abelian variety facts used here from \cite[\S{}\S{}6, 8, 9, 10 and 12]{Mil}, in particular Corollary 6.6, Theorems 6.7 and 8.2, Proposition 9.2 and its consequence for inversion, Proposition 12.1, Theorem 12.5 and Lemma 12.6. Translations by elements of \(G\) extend to automorphisms of \(P\) and preserve degree. Use algebraic equivalence on \(A\) and diagonal transformations on the projective lines. For \(n\ge1\) put
+\[
+            f_n(x)=([n]x_A,x_1^{n^2},\ldots,x_b^{n^2}).
+\]
+The extension to \(P\) is finite with \(f_n^*\mathcal M\simeq\mathcal M^{n^2}\), and \(h(f_n x)=n^2h(x)\). For \(y\in\ker f_n\) the translation by \(y\) preserves the complete linear system of \(\mathcal M^k\) when \(n\mid k\). Indeed on \(A\) the map \(z\mapsto t_z^*\mathcal L\otimes\mathcal L^{-1}\) is a homomorphism by the theorem of the square. Its value at \(y_A\) is killed by \(n\). This assertion about linear systems needs no choice of simultaneous linearizations.
+
+Over the algebraic closure in characteristic zero, a connected algebraic subgroup \(S\) of \(G\) is \(S_A\times S_T\) with \(S_A\) an abelian subvariety and \(S_T\) a subtorus. For example take the images on the two factors. The map from the abelian image to the torus image modulo the subgroup occurring with abelian coordinate zero is well defined by the quotient theorem for algebraic groups. It is constant by properness. This gives the product. In characteristic zero the restriction of \(f_n\) to \(S\) is finite \'etale onto \(S\), with kernel of size \(n^{2\dim S}\).
+
+Enlarge the fixed number field \(K\) defining our data to include \(A[3]\). Then every geometric endomorphism is defined over \(K\). Indeed the free finite-rank endomorphism lattice has finite Galois action by taking a finite extension defining generators. An endomorphism killing \(A[3]\) factors through \([3]\) by the quotient property, so the action is trivial modulo three. The subgroup of integral invertible matrices congruent to one modulo three is torsion-free. For a nonidentity matrix of the form \(1+3^jU\) with \(j>0\) and some entry of \(U\) a unit at three, raising to a prime other than three leaves \(j\) unchanged, and cubing increases it by one, by expansion. This excludes finite order. Complete reducibility exhibits each abelian subvariety as the image of an endomorphism after clearing a denominator in a rational projector. All subtori are defined by integer character relations. Thus \textbf{all} the connected stabilizers used below are defined on a single fixed ground. This fact will allow even a highly variable stabilizer to act after reduction modulo \(p\).
+
+\subsection{Hilbert bounds}
+
+Write \(\mathcal H_X(k)\) for the dimension of restrictions of homogeneous forms of degree \(k\) to any set \(X\) in the embedding. Equivalently choose nonzero homogeneous coordinates for each point and take evaluation rank. A finite set suffices to witness the rank and the rank is unchanged on taking Zariski closure or extending scalars. For a nonempty reduced pure \(r\)-dimensional projective set \(W\) of degree \(\Delta\) we use
+\[
+ \mathcal H_W(k)\le\Delta\binom{k+r}{r},\qquad
+ \mathcal H_W(k)\ge c_N\Delta k^r\quad(k\ge C_N v).                  \tag{4}
+\]
+The upper estimate holds for all \(k\ge0\). The lower one assumes each component is a component of the zero locus of one system of forms of degrees at most \(v\ge1\). The upper estimate is Chardin \cite[p. 306]{Cha}. For the lower estimate use Chardin--Philippon \cite[Corollaire 3]{CP} with their erratum. The authors state that the error ``does not affect the other results of the article''. Their Remark A repairs the proof of Proposition 2 using the corrected definition of regularity. We use no implication invalidated by Remark B. In their notation with codimension \(q=N-r\), the ideal of \(W\) contains \(I^{\langle q\rangle}\), the intersection of the isolated primary components of codimension \(q\) of the system ideal \(I\). Padding generators by homogeneous multiples as necessary, the sum of the \(q\) largest degrees is at most \(qv\). For \(k>qv\) the lower bound is therefore at least \(\Delta\binom{k+N-qv}{r}\). We can take \(C_N=2(N+1)\) and \(c_N=2^{-N}/N!\). The assertion for the entire projective space follows directly. For the zero-dimensional ambient group the covering result in \S{}8 is immediate, so we assume \(g\ge1\) below.
+
+An irreducible projective set \(U\) is cut out set-theoretically by forms of degrees at most \(\deg U\) unless it is the entire projective space, when the empty system suffices. For each point off it project linearly to dimension \(\dim U+1\) so the fibre through that point misses \(U\). This is possible by choosing a general linear space of codimension \(\dim U+1\) through the point and taking a hyperplane in that space avoiding the point as center. In the hypersurface case no projection is needed. On \(U\) the morphism is finite since the pulled-back hyperplane bundle is ample, and the image has degree at most \(\deg U\). Pull its equation back, and use Noetherianity. This proves the claim, also for closures of subgroup translates.
+
+For \(U\) a translate and \(X\subset U\) write \(Z_k(X;U)\) for the common zeros in \(U\) of the degree \(k\) equations through \(X\). These sets decrease with \(k\) by multiplication by forms. The sum of degrees of their components of codimension \(c\) in \(U\) is at most
+\[
+                          (\deg U)k^c \qquad (k\ge1).                 \tag{5}
+\]
+Intersect the closure with a basis of equations successively. The sum of degree times \(k^{\dim}\) never increases, by B\'ezout for a hypersurface and retention of contained components. Discard the boundary components. Each remaining component has projective closure an isolated component of the projective intersection, so (4) applies to any pure selection with \(v=\max(\deg U,k)\). Here isolated means an irreducible component of the underlying closed set, and permits intersection with other components.
+
+When \(H=G\) is fixed, the minimum of \((\deg Z)^{1/\operatorname{codim} Z}\) differs from (1) by bounded factors. So does the least degree of a hypersurface in \(G\) containing \(V\). Indeed one direction follows by admitting hypersurfaces in the minimum. Conversely for any \(Z\) of codimension \(c>0\), compare the upper estimate (4) for \(Z\) with the lower one for \(G\) at a sufficiently large fixed multiple of \((\deg Z)^{1/c}\) rounded up. This gives a form through \(Z\) nonzero on \(G\). Its divisor on \(G\) has degree bounded by (5).
+
+\subsection{Images, inverse images and stabilizers}
+
+For a connected subgroup \(H\) of dimension \(u\) and a pure closed subset \(Z\subset H\) of codimension \(c\), write \((f_n|_H)^{-1}(Z)\) for the inverse image in the open group \(H\). It is pure of that codimension and
+\[
+                  \deg((f_n|_H)^{-1}(Z))=n^{2c}\deg Z .                 \tag{6}
+\]
+Use the finite \'etale map on \(H\) and take closures of the resulting components. Their pushforward cycle is \(n^{2u}[\overline Z]\) by the generic degrees. The projection formula on \(P\) divides this by \(n^{2(u-c)}\) to give (6). This avoids any flatness requirement on the restriction to the boundary of \(\overline H\).
+
+Let \(Y\) be irreducible in \(H\) of dimension \(r\) and \(W\) a union of its translates by a finite subgroup \(K_1\subset H\). Put \(S=\operatorname{Stab}(Y)^0\), \(s=\dim S\). Then \(\operatorname{Stab}(W)^0=S\), since a connected stabilizer fixes each component and \(S\) stabilizes every translate. If \(Y\) contains a subvariety transverse in \(H\) and \(r<u\), then \(s<r\). Otherwise a coset of \(S\) through a point fills \(Y\).
+
+The number \(b_W\) of components of \(\operatorname{Stab}(W)\) is bounded by
+\[
+                  b_W\le C_N' (\deg W)^{g+2}.                       \tag{7}
+\]
+Indeed the subgroup fixing \(Y\) in \(\operatorname{Stab}(W)\) has index at most the number of components of \(W\), and contains \(S\). Bound the number of components of \(\operatorname{Stab}(Y)=\bigcap_{y\in Y}(Y-y)\) in \(G\). The intersection formula follows since inclusion of a translate in \(Y\) implies equality. Start with \(G\) and at each irreducible node not contained in the intersection choose a translate cutting down its dimension. Pass to each component of this intersection in the open group. The sum of their degrees is at most \(2^{2N}\) times the product of the two degrees, by cutting the Segre product of the closures by the linear equations of the diagonal, retaining contained components and using the Segre degree formula. On the diagonal the Segre degree dominates the original degree. Keep terminal nodes unchanged and let \(D_i\) be the sum of node degrees at depth \(i\). Each chosen translate contains \(\operatorname{Stab}(Y)\), so no point of the stabilizer is lost, and \(D_{i+1}\le 2^{2N}(\deg Y)D_i\) with \(D_0=\deg G\). After at most \(g+1\) steps all surviving nodes lie in the stabilizer and cover it. This proves (7), with the fixed degree of \(G\) included in the constant.
+
+If \(p\nmid b_W\), the generic degree on \(W\) of \(f_p\) onto its image is \(p^{2s}\). At a general point of a component, a kernel translation landing in \(W\) must carry that component onto another. It then preserves their union by commutation with \(K_1\). Conversely every kernel element preserving \(W\) contributes. The kernel is a \(p\)-group, and the intersection with the stabilizer is exactly \(\ker(f_p|_S)\). The same count works on every component and includes all preimages when several components have the same image. Thus
+\[
+                     \deg f_p W=p^{2(r-s)}\deg W.                   \tag{8}
+\]
+
+\section{A determinant at logarithmic precision}
+
+\subsection{Small bases in every degree}
+
+All constants below are uniform for the fixed data. Use polynomials in the Segre coordinates on \(P\). Absolute values at a rational prime \(p\) have \(|p|=p^{-1}\) and local weights are local degrees divided by the global field degree.
+
+Use the canonical metric on \(\mathcal M\) associated to a fixed isomorphism \(f_2^*\mathcal M\simeq\mathcal M^4\) over \(K\), as in Zhang \cite[\S{}2, Theorem (2.2)]{Zh95}. We give estimates also to make effectivity clear. Choose homogeneous polynomials \(P_i\) of degree four representing the pulled-back coordinates via this isomorphism. Starting from the coordinate maximum norm metric, the logarithmic difference from its next iterate at place \(v\) is bounded by taking the supremum of
+\[
+     \frac14\left|\log\frac{\max_i |P_i(x)|_v}{(\max_i |x_i|_v)^4}\right|
+                 \quad\text{on the nonzero affine cone.}
+\]
+Write \(d_v\) for an upper bound for the displayed quantity. Such bounds are effective and vanish off a fixed finite set. For the upper estimate use the coefficients. For the lower, in the homogeneous coordinate ring write each sufficiently high coordinate power \(X_i^m\) as a sum of the \(P_j\) times homogeneous forms of degree \(m-4\), possible by the homogeneous Nullstellensatz since the forms have no common projective zero on \(P\). Choose the largest coordinate in this identity. Use ordinary coefficient sums at infinity and maxima at finite places. The operation of pulling back and taking fourth roots contracts log distances by at most \(1/4\). The limit metric differs from the starting one by log distance at most \(4d_v/3\), and makes the chosen isomorphism an isometry. Its height is the limit of the naive heights of \(f_2^i(x)\) divided by \(4^i\). By the Segre description, the canonical height limit on \(A\) and the power law on each line, this is \(h(x)\) on \(G\).
+
+The ring of sections is the homogeneous coordinate ring by normal generation. Modulo the \(P_i\) only finitely many degrees remain by the same identities. Choose fixed homogeneous representatives spanning this graded quotient, including the unit, say of degrees at most \(m_*\). For each degree the ring is spanned by these representatives times pullbacks by \(f_2\) of sections in lower degrees, with the unit of degree zero used as needed. More explicitly, repeatedly express the remainder modulo the chosen representatives as \(\sum P_i R_i\) and repeat on \(R_i\) of degree four less. Products of \(P_i\) are pullbacks of monomials. This proves the assertion with the pulled-back degree at most a quarter of the starting degree. Iterating this last description gives spanning products with at most \(1+\lfloor\log_4 k\rfloor\) positive-degree factors for \(k\ge1\), each an iterated pullback of one fixed representative. Select a basis among them. There is no global change-of-basis cost. The logarithmic sup norm of each basis element is at most \(C_v\log(2k)\) by the isometry, with effectively bounded \(C_v=0\) outside a fixed finite set. At the good places below these sections have integral polynomial representatives by substitution. At such places the coordinate maximum metric is canonical.
+
+\subsection{Arithmetic rank comparison}
+
+Let \(Y\subset G\) be a nonempty set of points of height at most \(h_0\). At a good place \(v\mid p\) use the additive valuation with value one at \(p\). Normalize each projective representative so the maximum absolute value of its coordinates is one. Suppose at \textbf{every} prolongation, on each finite subset required, the evaluation matrix of the basis in degree \(k\ge1\) agrees to valuation at least \(T\) entrywise with an integral matrix of rank at most \(R_*\). Unit rescaling of rows is harmless. Let \(m=\mathcal H_Y(k)\) and take a nonzero \(m\) by \(m\) minor. We have
+\[
+       \frac{[K_v:\mathbb Q_p]}{[K:\mathbb Q]}T\log p\,(m-R_*)_+
+                \le m\big(C_0\log(2k)+k h_0\big).                  \tag{9}
+\]
+Indeed its determinant is an element of the tensor product of the degree \(k\) fibres at the \(m\) points. Using any algebraic frames and the product formula, its weighted sum of logarithmic norms is minus \(k\) times the sum of their heights. At the selected places expand in columns of the approximation and error. Each contributing term needs at least \((m-R_*)_+\) error columns. Unit coordinates give unit frames for the metric. Sum the resulting inequalities over the places in any number field of definition of the minor, choosing a prolongation for each. In particular each prolongation may use its own integral change of basis from \S{}3.3. Its inverse is integral there too. The global minor is always taken in the basis of \S{}3.1, so the lifted local equations never enter the archimedean estimates. At the other places apply the sup bounds and at infinity the additional factor \(m!\), with \(m\le\binom{k+N}{N}\). This proves (9).
+
+Consequently for \(k h_0\le1\) and \(T=\lceil C_1\log(2k)\rceil\) with a sufficiently large effective fixed \(C_1\), we have \(m\le 2R_*\). Here use \([K_v:\mathbb Q_p]\ge1\) and \(\log p\ge\log 2\).
+
+\subsection{Equations of precision one}
+
+We give a sufficient condition for the matrix approximation. Fix one prolongation. For each relevant degree \(j\) let a family of integral homogeneous polynomials evaluate on the normalized rows of \(Y\) to valuation at least one. Suppose their reductions modulo the maximal ideal span a space of codimension at most \(b_j\) among \textbf{all} degree \(j\) forms. Then for any positive integer \(T\) there is an integral approximation in degree \(k\) to valuation \(T\) of rank at most
+\[
+        (N+1)T^{N+1}\max_{\,k/T-(N+1)<j\le k/T,\ j\ge0} b_j .        \tag{10}
+\]
+We can work over a valued extension. Select echelon pivots in the reduced spaces for lexicographic order and lift to integral linear combinations from the given families. For an exponent vector \(\alpha\) of total degree \(k\) put \(\beta_i=\lfloor\alpha_i/T\rfloor\). If \(X^\beta\) is a pivot in degree \(j=|\beta|\) with lift \(Q\), take the column corresponding to
+\[
+                         X^{\alpha-T\beta} Q^T .
+\]
+It has leading monomial \(X^\alpha\) after reduction and evaluates to valuation at least \(T\). The divisibility follows by taking the power of the lifted equation before changing basis. Leading monomials multiply in every residue characteristic. Since \(k-Tj\) is the sum of \(N+1\) remainders strictly below \(T\), the interval in (10) permits at most \(N+1\) nonnegative integers \(j\). For each missing pivot the first \(N\) remainders determine the last by the sum constraint, giving at most \(T^N\) vectors. We retain the weaker factor \(T^{N+1}\) in (10). All constructed columns are independent on reduction as polynomials. Complete them to a basis by lifting a completion modulo the maximal ideal. The change of basis has integral inverse. Zero out the constructed columns in the evaluation matrix and change back. This yields (10) first for monomials and then for integral combinations such as the basis of \S{}3.1. Valuation one in the premise means divisibility by \(p\), even at highly ramified points.
+
+\section{The abelian stabilizer and the finite kernel}
+
+\subsection{Integral setup}
+
+Spread out the fixed polarized product and its embedding, with the abelian factor an abelian scheme. Exclude the primes of bad models, those from \S{}3, two and the rational primes ramifying in \(K\). We also require normal generation on the special fibre. This can be arranged outside an effective finite set, as detailed in \S{}7. The exclusion is independent of all moving subvarieties. In what follows \(v\mid p\) is any remaining place, \(\kappa\) an algebraic closure of its residue field.
+
+Let \(W\) be reduced and pure of dimension \(r\) in \(G\), invariant under the connected subgroup \(S=S_A\times S_T\), and write \(s_A=\dim S_A\), \(s_T=\dim S_T\), \(s=s_A+s_T\). Fix a prolongation of \(v\). Choose a complete discrete valuation ring (DVR) \(\mathcal O\) with residue field \(\kappa\). Require \(\mathcal O\) to contain the integers of a finite local extension over which \(W\) and any chosen finite set of points are defined. For instance take the completion of a maximal unramified extension of that local field. Put
+\[
+ R=\mathcal O/p\mathcal O,\qquad \mathfrak m=\mathfrak m_R.
+\]
+It is an Artinian local principal ideal ring, possibly with nilpotents. It contains \(\kappa\) via the integers of the completed maximal unramified extension of the ground. For a finite \(R\)-module \(U\) write \(\nu(U)=\dim_\kappa U/\mathfrak m U\). This is the least number of generators. For a submodule \(U'\subset U\), \(\nu(U')\le\nu(U)\) since the preimage of \(U'\) in a free \(\mathcal O\)-module surjecting onto \(U\) is free of rank at most \(\nu(U)\) if we start with that many generators.
+
+Write \(\mathcal W\) for the schematic closure of the projective closure of \(W\) in the model over \(\mathcal O\). All such schematic closures are flat over the DVR, since ideals are contracted from the generic fibre and the quotients are torsion-free. Put
+\[
+                    Z=(\mathcal W_R)^{(p/R)}
+                  =\mathcal W_R\times_{R,\operatorname{Fr}_R} R,
+                  \qquad \operatorname{Fr}_R(x)=x^p .
+\]
+The ambient special model over \(R\) is obtained from the residue field of the fixed ground, since \(K_v\) is unramified. Thus its Frobenius twist over \(R\) is the base extension of the twist over \(\kappa\). We use the full scheme \(Z\), even when \(\operatorname{Fr}_R\) is nonflat. Relative Frobenius maps \(\mathcal W_R\) to \(Z\) by functoriality. On the ambient product over \(R\) write
+\[
+          f_p=\Psi\circ F,\qquad
+          \Psi=V_A\times (z_i\mapsto z_i^p)_{1\le i\le b},          \tag{11}
+\]
+where \(F\) is relative Frobenius and \(V_A\) is Verschiebung from the twisted abelian special fibre to the original one. The formula extends on the lines using homogeneous \(p\)th powers. This is an identity of morphisms. It applies to reductions modulo \(p\) of integral sections, not just to residue-field points. Every projective point of \(W\) under consideration extends to the closure by properness.
+
+For the Frobenius identities see Chai--Oort \cite[\S{}\S{}10.23--10.24, pp. 530--531, author copy pp. 91--92]{CO}. On an abelian variety \(B_0\) of dimension \(e_0\) over \(\kappa\), relative Frobenius is finite flat of degree \(p^{e_0}\). Indeed on a smooth \'etale chart the square of relative Frobenius with affine space is Cartesian, and the monomials of separate degrees below \(p\) give a basis. Since \(V_{B_0}F_{B_0}=[p]\) and \([p]\) has degree \(p^{2e_0}\), the isogeny \(V_{B_0}\) has degree \(p^{e_0}\). Isogenies are finite flat, also by flatness of a finite surjection between smooth equidimensional varieties of equal dimension. For an inclusion \(i:B_0\to A_\kappa\), \(V_A i^{(p)}=i V_{B_0}\) by precomposition with the faithfully flat \(F_{B_0}\).
+
+On \(A_\kappa\) we have
+\[
+                        V_A^*\mathcal L_\kappa
+                    \simeq (\mathcal L_\kappa^{(p)})^p .             \tag{12}
+\]
+The difference line bundle on \(A_\kappa^{(p)}\) is symmetric. It pulls back trivially by \(F_A\), since Frobenius pulls the twisted bundle back to its \(p\)th power and \([p]^*\mathcal L_\kappa\simeq\mathcal L_\kappa^{p^2}\). Taking norms shows that the difference is killed by \(p^a\). For a line bundle \(\mathcal D\) of order dividing \(p^a\), the homomorphism \(x\mapsto t_x^*\mathcal D\otimes\mathcal D^{-1}\) is zero, since the source on algebraically closed points is divisible by \(p^a\). Thus the difference bundle lies in \(\operatorname{Pic}^0\) by \cite[Proposition 9.2]{Mil}, so \([-1]^*\mathcal D\simeq\mathcal D^{-1}\). Symmetry gives \([-1]^*\mathcal D\simeq\mathcal D\), hence \(\mathcal D^2\) is trivial. Since \(p\) is odd this proves (12). All identifications may be extended from \(\kappa\) to \(R\). Thus degree \(j\) forms pulled back by \(\Psi\) are represented by forms of degrees \((pj,pj,\ldots,pj)\) on the twisted product, using normal generation for the abelian coordinate. In this multidegree the first entry is always the abelian one.
+
+\subsection{The group acting on the closure}
+
+Take the schematic closure of \(S_A\) in the abelian scheme over the fixed ground DVR \textbf{before} the ramified extension. This is possible by \S{}2.1. It is a flat closed subgroup scheme. Indeed the group identities and the factorization of multiplication and inversion through the closure hold generically and the source schemes, including the fibre product for multiplication, are flat. The projective fibres have constant Hilbert polynomial, so the special fibre has dimension \(s_A\). Over \(\kappa\) its reduced neutral component \(B_S\) is an abelian subvariety of dimension \(s_A\). For detail, products of reduced varieties over the perfect field remain reduced, so the reduction is a subgroup. A reduced algebraic group there is smooth by the existence of smooth points and translation, and all components are translates of the neutral one. Properness is inherited.
+
+The flat group scheme just constructed acts on \(\mathcal W\) by translation on the abelian factor, after scalar extension to \(\mathcal O\). To check factorization through \(\mathcal W\), pull back its ideal by the action on the ambient product. This gives zero generically and hence zero by flatness of the source. The generic action preserves the projective closure because translations extend over the boundary. The same argument applies to the split torus \(S_T\) extended by its integral character equations. In particular \((B_S)_R\) acts on \(\mathcal W_R\). The fixed ground ensures that \textbf{the entire reduction of the acting group modulo \(p\)} is obtained by extending its special fibre. This assertion would not follow by looking only at a residue fibre over a ramified DVR.
+
+After the twist, \(Z\) carries the action of \((B_S^{(p)})_R\) and thus of
+\[
+          J_R,\qquad J=\ker(V_{B_S}:B_S^{(p)}\longrightarrow B_S),
+                 \qquad m_A=\operatorname{length}_\kappa J=p^{s_A}.
+\]
+We use the kernel as a scheme. In particular \(J_R\) is finite free over \(R\) because its coordinate algebra is obtained from an \(m_A\)-dimensional vector space by scalar extension. By naturality it acts trivially after composing with \(\Psi\). The split torus after twist is identified using the original character lattice.
+
+\subsection{Multiplication by separating sections}
+
+For each \(j\ge0\) let \(U_j\) be the image of degree \(j\) forms on \(\mathbb P^N_R\) under pullback by \(\Psi\) and restriction to \(Z\). It is an \(R\)-module of sections of the restriction of \(\Psi^*\mathcal M^j\). Put \(d=p^g\). We claim that for some forms \(u_1,\ldots,u_{m_A}\) of degree \(d\) in the \textbf{abelian} coordinates, the map
+\[
+         U_j^{\oplus m_A}\longrightarrow
+          H^0(Z,\Psi^*\mathcal M^j\otimes\mathcal L_{\mathrm{tw}}^d),
+          \qquad (v_i)_i\longmapsto \sum_i u_i v_i                  \tag{13}
+\]
+is injective. Here \(\mathcal L_{\mathrm{tw}}\) denotes the twisted abelian bundle pulled back to \(Z\). When \(s_A=0\) use the same argument for a kernel of length one.
+
+Let \(\alpha:Z\times_R J_R\to Z\) be the action and \(\pi\) the projection. Then \(\pi_*\alpha^*\mathcal L_{\mathrm{tw}}^d\) is locally free of rank \(m_A\), with formation commuting with base change. Indeed \(\pi\) is finite locally free of degree \(m_A\), and an invertible module over its algebra is locally projective over the base with fibre dimension \(m_A\). At every associated point \(\xi\) of \(Z\), project its orbit scheme to the twisted abelian factor. Over the residue field of \(\xi\) this is a translate of the closed immersion of \(J\) in the abelian factor, regardless of torus boundary coordinates. Degree \(d\) forms surject onto the restrictions to that finite scheme. In fact for any scheme of length \(m_A\) in projective space over an infinite field, dehomogenize by a linear form avoiding its support. In the coordinate algebra the degree filtration starts with dimension one and increases at each step until full, since equality at any step implies stability under all coordinate functions. Degree \(m_A-1\) suffices.
+
+Choose the forms so their translates give a basis at every such fibre. There are finitely many associated points, including the embedded ones. For each, the determinant in the coefficients is a nonzero polynomial over a field extending \(\kappa\). Such a condition can be met simultaneously with coefficients in \(\kappa\). For each polynomial choose a nonzero scalar component using a basis of the span of its coefficients over \(\kappa\) and avoid the product of the resulting polynomials over the infinite field \(\kappa\). Lift the forms to \(R\). By Nakayama the sections \(\alpha^*u_i\) give a basis of the pushforward at the associated localizations.
+
+Now pull any relation in (13) back by \(\alpha\). The line bundle \(\Psi^*\mathcal M^j\) and every \(v_i\) in it pull back exactly as under \(\pi\), by \(\Psi\alpha=\Psi\pi\) on the indicated domain. Apply \(\pi_*\) and the projection formula. The basis property gives \((v_i)_\xi=0\) at all associated localizations for every \(i\). Hence every \(v_i=0\). Indeed on an affine chart trivializing the bundle any nonzero cyclic submodule would have an associated prime among those of the ring and would remain nonzero there. We use only finite local freeness of \(\pi\) and the closed immersion of the projected orbit scheme. No freeness assumption on the action on \(Z\) is needed. This proves (13) even if the kernel has one geometric point or the base scheme is nonreduced.
+
+\section{Counting restrictions without boundary losses}
+
+\subsection{The multigraded comparison}
+
+Continue with the notation of \S{}4. Write \(M_T\) for the character lattice of \(S_T\), free of rank \(s_T\), and \(\chi_i\in M_T\) for the restrictions of the coordinate characters of \(\mathbb G_m^b\). These generate \(M_T\) since the subtorus is closed. Use coordinates \([x_i:y_i]\) on each line with \(x_i/y_i\) the torus variable. Give \(x_i\) weight \(\chi_i\), \(y_i\) weight zero and all abelian coordinates weight zero, using pullback by multiplication on points. This grading is the one for a split torus action over any of the base rings. In particular different characters remain separate in characteristic \(p\), as Laurent monomials in the coordinate ring of the torus are a basis. We never identify weights by their values on a finite group of residue-field points.
+
+For a multidegree \(\mathbf l=(l_A,l_1,\ldots,l_b)\), use forms in the original abelian embedding and the line coordinates. Write \(h_{\mathbf l,\lambda}\) for the characteristic-zero dimension of their restrictions to the projective closure of \(W\) in weight \(\lambda\in M_T\). All these spaces are taken using forms, without any surjectivity assertion for sections on the moving subvariety. The restricted spaces split into weight spaces since \(S_T\) acts on the closure, and for equal entries \(l\) their total dimension equals \(\mathcal H_W(l)\) by the Segre description.
+
+The image of the corresponding forms on \(Z\) in weight \(\lambda\) is generated over \(R\) by at most \(h_{\mathbf l,\lambda}\) elements. To see this, start with the free \(\mathcal O\)-module of multiforms of that weight and quotient by the submodule of forms vanishing on the generic fibre of \(\mathcal W\). The quotient is torsion-free, hence free of rank \(h_{\mathbf l,\lambda}\). The relations vanish on \(\mathcal W\) by flatness. Base change from \(\mathcal O\) to \(R\) by reduction followed by \(\operatorname{Fr}_R\) gives a free module of the same rank mapping \textbf{onto} the image of forms of this weight on \(Z\). Explicitly the monomial generators go to the same monomials on the twisted product and the relations go to the coefficientwise twists of the relations. Pullback of a zero section is zero. No injectivity after base change is used. Base change of the split torus action leaves its integral character indexing unchanged. This differs from \textbf{pulling back a monomial along a power map}, which multiplies its weight.
+
+Take \(\mathbf l=(pj+d,pj,\ldots,pj)\) with \(d=p^g\). Every section in the image of (13) is represented by a sum of forms in weights in \(p M_T\). Indeed (12) lets us represent the pulled-back abelian factors by forms of degree \(pj\), and on each line \(\Psi\) raises both homogeneous coordinates to \(p\). The \(u_i\) only change the abelian factor. The module generated by these weight spaces requires at most the sum of their generator bounds. The submodule inequality over \(R\) from \S{}4.1 and (13) give
+\[
+           p^{s_A}\nu(U_j)\ \le\
+                      \sum_{\lambda\in pM_T} h_{\mathbf l,\lambda}.  \tag{14}
+\]
+
+\subsection{A count on the generic fibre}
+
+There are \(p^{s_T}\) monomials in the torus coordinates of multidegree \((0,d,\ldots,d)\) with distinct weights modulo \(pM_T\). Select coordinate characters whose residues give a basis of \(M_T/pM_T\). Use all exponents from \(0\) to \(p-1\) on the corresponding \(x_i\) and exponent zero on the other \(x_i\), filling each remaining degree with \(y_i\). This works since \(d\ge p\) for \(g\ge1\), the only case needed. The rank-zero lattice gives just the one monomial. With no torus factors take the constant one.
+
+In characteristic zero multiplication by any of these monomials embeds the sum of the spaces on the right of (14) into the restrictions of equal degree \(pj+d\) on \(W\). Indeed each component meets the open group densely and the multiplier is nonzero throughout that group. These \(p^{s_T}\) images form a direct sum by the distinct weight cosets. Performing this operation before passage to the special fibre is essential, since a specialization could have entire components on a coordinate divisor. We conclude
+\[
+              p^s\nu(U_j)\ \le\ \mathcal H_W(pj+p^g).                \tag{15}
+\]
+For example, if the abelian part of the stabilizer is positive-dimensional and has supersingular reduction, its kernel of Verschiebung contributes \(p^{s_A}\) in (14) even when no nonidentity geometric kernel point is available. On the torus side there is no assumption of independence of the restricted coordinate characters before selecting the basis modulo \(p\).
+
+\subsection{Rank on the multiplied set}
+
+\begin{propfiveone}
+
+There is an effective fixed \(C_2\) such that at any allowed rational prime \(p\), for \(k\ge p^g\) and \(X\subset W\cap G\) a nonempty set with \(kp^2\sup_X h\le1\),
+\[
+       \mathcal H_{f_p X}(k)
+       \le C_2\bigl(\log(2k)\bigr)^{N+1}p^{r-s}(\deg W) k^r.         \tag{16}
+\]
+Here \(W\) is any pure reduced \(r\)-dimensional set as in \S{}4, and \(s\) can be the dimension of any connected subgroup stabilizing it.
+\end{propfiveone}
+
+\begin{proof}
+
+Work on any finite determining set, at each prolongation of one place over \(p\). Take preimages in \(X\) for the selected points and the ring in \S{}4.1 large enough for these finitely many points. For \(0\le j\le k\) let \(E_j\) be the free module of degree \(j\) forms over \(R\) in the \(N+1\) ambient variables. The kernel of \(E_j\to U_j\) has image in \(E_j/\mathfrak m E_j\) of codimension \(\nu(U_j)\), by right exactness. Lift these kernel forms from \(R\) to \(\mathcal O\). Their values on normalized rows for the selected points of \(f_p X\) are zero modulo \(p\). In fact each preimage reduces modulo \(p\) to a section of \(\mathcal W_R\), relative Frobenius takes this section to \(Z\), and (11) then applies. The claim concerns the vanishing of a section, so passing to normalized coordinates does not change it.
+
+By (15) and (4), the codimension just obtained is bounded by
+\[
+             p^{-s}(\deg W)\binom{pj+p^g+r}{r}
+                    \le C_N'' p^{r-s}(\deg W) k^r .
+\]
+Use (10) with these forms and \(T=\lceil C_1\log(2k)\rceil\). The approximation is allowed to depend on the prolongation. Since \(h(f_p x)=p^2 h(x)\), (9) bounds the actual rank by twice the rank estimate of (10), proving (16).
+\end{proof}
+
+When \(X_0\) is a closed variety or a finite union thereof and the points of \(X_0\) satisfying the height bound are dense there, the left side can be taken to be \(\mathcal H_{f_p X_0}(k)\). Indeed the image of a dense set under the morphism is dense in the image. We will use this with \(X_0\) often much smaller than \(W\).
+
+\section{Normalization inside a varying translate}
+
+\subsection{The full inverse image}
+
+We now prove (2). Assume \(V\subsetneq H\) as in \S{}1. Since a point is itself a translate and \(V\) is proper in \(H\), the case of interest has \(1\le\dim V<u\le g\). Put
+\[
+    l=L D^2,\qquad t=l^2\delta,\qquad B=\log t,
+       \qquad a_i= \bigl(200(g+1)\bigr)^{i+1}(N+5)
+                     \quad(0\le i\le g),                            \tag{17}
+\]
+where \(L\) is a sufficiently large fixed positive integer. Every subsequent lower threshold for \(t\) can be imposed by increasing \(L\) once, as \(t\ge L^2 D^3\). In particular \(t/l\ge LD\), and
+\[
+                   B\ll_L\log(3+D\max(1,\delta)).
+\]
+All assertions below for large \(t\) have effective thresholds independent of \(V,H,L\). We prove that
+\[
+                  \mu(V)\ge 1/(\delta B^{2a_g}).                     \tag{18}
+\]
+
+Suppose otherwise. Write \(h_*\) for the right side of (18). Choose a Zariski dense set in \(V\) with heights at most \(h_*\) and translate by minus one of its points \(x_0\). For each point \(x\) of the set the quadratic height inequality and subadditivity on the torus give
+\[
+ h(x-x_0)\le 2\widehat h_{\mathcal L}(x_A)+2\widehat h_{\mathcal L}(x_{0,A})
+ +\sum_i\bigl(h_{\mathrm{Weil}}(x_i)+h_{\mathrm{Weil}}(x_{0,i})\bigr)\le 4h_* .
+\]
+Reuse \(V,H\) for the translates. All the degrees in (1) are unchanged and \(H\) is a connected subgroup. Take the whole inverse image
+\[
+                  X=(f_l|_H)^{-1}(V),\qquad K_l=\ker(f_l|_H).
+\]
+The inverse image of the dense set is dense in every component, of height at most \(4/(t B^{2a_g})\). Indeed the map on the open group is finite \'etale, all components have dimension \(\dim V\) and map onto \(V\). These components form a single orbit under \(K_l\). For instance, over a common general point of \(V\) the fibre meets each component away from the others and the kernel acts transitively on that fibre. Each component is transverse in \(H\) since \(f_l\) maps any proper translate in \(H\) to a proper translate.
+
+For every \(K_l\)-stable pure subset \(W\subsetneq H\) containing \(X\), of codimension \(c\) in \(H\), one has
+\[
+                             \deg W\ge D t^c.                         \tag{19}
+\]
+Indeed \(W\) is the full inverse image of \(f_l W\) inside \(H\). Apply (6) and use (1) on the image, which contains \(V\). Equality is attained for some \(c\) by pulling back a minimizing obstruction. We require stability in (19), and will never apply it to just one of several components of an inverse image without verifying stability.
+
+\subsection{The first choice of degrees}
+
+Round all degrees here and in \S{}7 up to multiples of \(l\), writing \(k(a)=l\lceil tB^a/l\rceil\). For \(a\ge0\) these lie between \(tB^a\) and \(2tB^a\). Since \(X\) is \(K_l\)-stable, \S{}2.1 gives \(K_l\)-stability of \(Z_{k(a)}(X;H)\). Indeed every translated section is the restriction of a homogeneous form of the same degree. At every \(k_i=k(a_i)\) the locus is proper in \(H\). For if \(W_0\) attains equality in (19) in codimension \(c_0\), estimates (4) give
+\[
+   \mathcal H_X(k_i)\le \mathcal H_{W_0}(k_i)
+    \ll D t^{c_0} k_i^{u-c_0}=o(Dk_i^u),\qquad
+                       \mathcal H_H(k_i)\gg D k_i^u.
+\]
+Here \(k_i\ge C_N D\) and the equations for the closure of \(H\) come from \S{}2.2. The strict difference supplies a separating form.
+
+Fix one component \(X_1\) of \(X\). The largest dimension of a component of these loci containing \(X_1\) is nonincreasing and belongs to \(\{\dim V,\ldots,u-1\}\). In \(g+1\) choices it repeats consecutively, say at \(k_-=k(a_-)\) and \(k_+=k(a_+)\). Choose \(Y\) of this maximal dimension \(r\) containing \(X_1\) at the higher level. It remains a component at the lower one since any containing component there has the same dimension. Put \(W=K_l+Y\) and \(c=u-r\). Its components occur at both levels. By transitivity on \(X\) and (5), (19),
+\[
+             X\subset W\subset Z_{k_+}(X;H),\qquad
+             D t^c\le\deg W\le D k_-^c .                             \tag{20}
+\]
+The connected stabilizer of \(W\) has dimension \(s<r\) by transversality of \(X_1\) in \(H\) and \S{}2.3.
+
+\subsection{A usable prime}
+
+We record a uniform elementary observation. If an integer \(M\ge1\) satisfies \(\log M\le C_* B\) with \(C_*\) fixed, then for fixed \(\sigma>1\) and sufficiently large \(B\) there exists a prime
+\[
+                    B^\sigma\le p\le B^{2\sigma},\qquad p\nmid M .
+\]
+Indeed set \(m=\lfloor B^{2\sigma}/2\rfloor\). The central binomial coefficient is at least \(4^m/(2m+1)\). Each prime contributes a power at most \(2m\) since each prime power up to \(2m\) contributes at most one to its valuation by the factorial formula. Thus the number of primes at most \(2m\) is at least \((m\log4-\log(2m+1))/\log(2m)\). This exceeds \(B^\sigma+C_*B/\log2\) eventually. This proof gives an effective threshold.
+
+Apply this with \(\sigma=a_+/(40(g+1))\) and \(M\) the product of the fixed excluded primes, \(l\) and \(b_W\) in (7). We have \(\log M\ll B\) by (20) and the fixed list of exponents. Use (8) to obtain
+\[
+                          \deg f_p W=p^{2(r-s)}\deg W.               \tag{21}
+\]
+The chosen \(p\) is coprime to \(l\), so \(f_p\) permutes \(K_l\) and the sets \(f_p X\) and \(f_p W\) are again \(K_l\)-stable.
+
+\section{Image components and conclusion}
+
+\subsection{The second range}
+
+Take \(g+1\) equally spaced exponents \(\alpha\) including the endpoints of \([a_+/3,a_+/2]\), and the corresponding \(k=k(\alpha)\) of \S{}6.2. Consecutive degrees have ratio tending to infinity. We have
+\[
+          k p^2\le k_+,\qquad k\ge p^g,\qquad
+             k p^2\,\frac{4}{t B^{2a_g}}\le1 .
+\]
+Indeed \(p^2\le B^{4\sigma}\) and \(a_+/2+4\sigma<a_+\), while \(t=\exp B\) exceeds any fixed power of \(B\). All these statements hold uniformly in the choice of the first pair.
+
+Put \(X'=f_p X\). Every degree \(k\) equation through \(X'\) pulls back to a section of \(\mathcal M^{kp^2}\) through \(X\). It is represented by a form of that degree by normal generation. Since \(kp^2\le k_+\), (20) implies
+\[
+                         f_p W\subset Z_k(X';H).                     \tag{22}
+\]
+Apply (16) to the dense small set of \S{}6.1, using \(W\) for the containing set and \(\log(2k)\ll B\). Then
+\[
+             \mathcal H_{X'}(k)
+              \ll B^{N+1}p^{r-s}(\deg W) k^r .                       \tag{23}
+\]
+After division by \(Dk^u\) this is at most a constant times
+\[
+                     B^{N+1+2g\sigma+c(a_- -a_+/3)}=o(1),
+\]
+by \(c\ge1\) and (17). Thus the loci in (22) are proper by (4) for \(H\). They are \(K_l\)-stable.
+
+\subsection{Choosing through the whole component}
+
+Repeat the dimension argument through the whole irreducible variety \(f_p Y\) in (22). Take a consecutive pair at which the largest dimension through it repeats and write \(k\) for the upper degree. Let \(Y'\) be a component of that dimension \(r'\) at the upper level containing \(f_pY\), hence also a component at the lower one. Write \(W'=K_l+Y'\). Then \(r'\ge r\), \(c'=u-r'>0\) and \(f_p W\subset W'\). By \S{}2.2 its components are components of a system of degrees at most the lower level, since that level also exceeds \(D\). The ratio between the two levels exceeds \(C_N\) in (4) for \(t\) sufficiently large. Every form of degree \(k\) vanishing on \(X'\) vanishes on \(W'\). Therefore
+\[
+               (\deg W') k^{r'}\ll \mathcal H_{W'}(k)
+                    \le\mathcal H_{X'}(k)
+                    \ll B^{N+1}p^{r-s}(\deg W) k^r.                  \tag{24}
+\]
+
+If \(r'=r\) then \(Y'=f_pY\) by irreducibility and dimensions, and \(W'=f_p W\) since \(f_p\) permutes \(K_l\). Substitution from (21) yields \(p^{r-s}\ll B^{N+1}\). This contradicts \(r-s\ge1\) and \(\sigma>N+1\).
+
+If \(r'>r\), take the full inverse image of \(W'\) under \(f_p\) inside \(H\). It contains \(X\) and is \(K_l\)-stable. By (6) and (19),
+\[
+                    p^{2c'}\deg W'\ge D t^{c'}.
+\]
+Insert this and (20) into (24) and cancel \(D\) and \(t^{c'}\). Since \(c-c'=r'-r\) we get
+\[
+ B^{(r'-r)a_+/3}\le (k/t)^{r'-r}
+            \ll B^{N+1+c a_-+2\sigma(r-s+2c')}.
+\]
+But \(N+1<a_+/200\), \(c a_-<a_+/200\), and \(2\sigma(r-s+2c')\le6g\sigma<3a_+/20\). This too is impossible. The second choice through the whole image is needed because an image of a component need not be a component of the locus cut out by the lower-degree image equations.
+
+This proves (18). The bound on \(B\) in \S{}6.1 gives (2), for instance with \(C=2a_g\) for this embedding, and the fixed comparisons of \S{}2.1 return to the given polarization. Theorem 1 follows. \(\square\)
+
+\subsection{Effectivity}
+
+\begin{lemsevenone}
+
+Given equations over a number field for the abelian variety, its group law on a finite system of charts, a projective embedding by a specified very ample power of the symmetric polarization, and the number of torus factors, one can compute an exceptional set of rational primes for Proposition 5.1, upper bounds for \(C_0,C_1,C_2\) and choices of \(c,C\) in Theorem 1. These computations use only the ambient data.
+\end{lemsevenone}
+
+\begin{proof}
+
+Finding such a power and an embedding can also be done by increasing the power and checking the very ample criterion for the sections, using elimination on pairs of points and tangent directions. The fixed extension defining all connected abelian subgroups is obtained by solving the equations of \(A[3]\).
+
+We detail how the uniform large-prime exclusion for the abelian embedding can be found. Take a finite graded free resolution of the ideal of a projective embedding over the fixed number field, by polynomial syzygies, and sheafify. The shifts and the usual cohomology of projective space give a bound \(m_0\) above which restriction of forms is surjective in every degree, by twisting the resolution and using the successive exact sequences. Take a Veronese of degree at least \(\max(1,m_0)\) as in \S{}2.1. This argument works outside an effective finite set simultaneously. In fact one may compute Gr\"obner bases for the ideal and the successive syzygy modules, keeping the finitely many reductions of critical pairs, expressions of the given generators in these bases and syzygy generators by the Gr\"obner basis algorithm for relations. Clear denominators and retain the leading terms by inverting the finitely many leading coefficients. The same divisions over any remaining residue field prove exactness at every step, including the terminal zero kernel. The same sheaf cohomology bound works there. In the Veronese, lift the degree used for the embedding by a basis of forms modulo the ideal, using the surviving standard monomials. Products of such sections span the higher multiples. The model and the group charts, smoothness, the bundle isomorphisms for symmetry and \(f_2\), and invertibility on the cover can all be spread out by clearing the finite data and excluding the images of failure loci by elimination. For example smoothness can be checked on the flat model by the Jacobian criterion, and the cover and morphism identities on affine pieces by ideal membership. All exceptional sets here concern only fixed data.
+
+The bounds of \S{}3.1 use polynomial identities found by linear algebra in increasing degree and coefficient estimates on fixed polynomials. Thus \(C_0,C_1,C_2\) can be enlarged effectively by (4), (9) and (10). All subsequent estimates use fixed degree factors, the explicit prime count and finitely many strict inequalities between exponents. For instance one can require \(B\) large enough that each indicated power ratio is smaller than the reciprocal of twice its fixed upper constant, and bound \(e^B\) below by a term of its power series of higher degree than every needed power. Then choose \(L\) so \(2\log L\) exceeds this threshold. This also deals with the bounded range of \(D\) and \(\delta\), independently of every height and field of definition of a moving subvariety. The fixed comparisons of \S{}2.1 use only the specified tensor power and the ambient dimension, giving the claimed constants.
+\end{proof}
+
+\section{A covering theorem for small points}
+
+For a principally polarized abelian variety, David--Philippon \cite[Theorem 1.2]{DP} bound the number of points of \(X^\circ\) with canonical height below \(1/q(X)\) by their explicit \(q(X)\) in the sixteenth-power normalization. Here \(X^\circ\) excludes the positive-dimensional translates in \(X\). Weighted sums using the degrees of the original components already occur in Amoroso--Viada \cite[Theorem 1.2]{AV09} for tori and in the proof of Galateau--Mart\'inez \cite[Theorem 4.5, equation (5)]{GM} for abelian torsion strata. The latter yield bounds without logarithmic losses in terms of defining degrees \cite[Theorem 1.10]{GM}. We use (16) to treat points of small positive height as well as torsion, including on mixed products.
+
+Fix the embedding of \S{}2. A set \(V\) here can be reducible and of mixed dimension. Suppose it is cut out set-theoretically \textbf{in \(G\)} by forms of degrees at most \(m\ge1\). For a closed set \(Z\) in \(G\) put
+\[
+          \mathcal D_m(Z)=\sum_{U\text{ component of }Z}
+                                      (\deg U)m^{\dim U}.
+\]
+
+\begin{thmtwo}
+
+There are effective fixed constants \(C_3,C_4\ge1\) such that with \(B=C_3+\log(2m)\), the closure \(Z\) in \(G\) of the points in \(V\) with \(h(x)\le 1/(m B^{C_4})\) is a union of translates of connected algebraic subgroups contained in \(V\), and
+\[
+                      \mathcal D_m(Z)\le B^{C_4}\mathcal D_m(V).
+                                                                      \tag{25}
+\]
+\end{thmtwo}
+
+In particular the number of these points outside the union of the positive-dimensional translates contained in \(V\) is at most the right side. For \(V\) pure of dimension \(r\) this right side is \(B^{C_4}m^r\deg V\). For arbitrary \(V\) it is at most \(B^{C_4}m^g\deg G\) by the weighted B\'ezout argument of \S{}2.2.
+
+If \(g=1\), every proper irreducible closed subset of \(G\) is a point. Each component carrying points to be counted is then already a terminal translate in \S{}8.2. We need the cut in \S{}8.1 only for \(g\ge2\).
+
+\subsection{A cut on an incompletely defined component}
+
+For an irreducible proper \(W\subset G\) of dimension \(r\) put
+\[
+       \Lambda(W)=\max_{W\subsetneq U\subseteq G}
+                    \left(\frac{\deg W}{\deg U}\right)^{1/(\dim U-r)}
+\]
+with \(U\) irreducible and closed in \(G\). This maximum exists by taking a minimum degree for each possible dimension, and includes the choice \(G\). It measures growth on enlarging \(W\) and need not involve equations defining \(W\).
+
+Choose integers
+\[
+ \beta=N+4,\qquad d=10(g+1)\beta,\qquad c=d+5\beta+3 .
+\]
+For any fixed finite list of nonnegative exponents \(a\), set \(M=mB^a\). For \(C_3\) sufficiently large depending on the list, the following holds uniformly. Suppose \(W\) is not a translate and \(\Lambda(W)\le M\). Then all points of \(W\) of height at most \(1/(M B^c)\) lie on a form of degree at most \(M B^c\) which cuts \(W\) properly.
+
+To prove it let \(X\) be those points and assume no such form exists. Here a proper cut means vanishing on \(X\) without vanishing identically on \(W\). In particular \(X\) is nonempty. We have \(\deg W\le(\deg G)M^{g-r}\). By (7) and \S{}6.3 choose an allowed \(p\) between \(B^\beta\) and \(B^{2\beta}\) avoiding the component count of the stabilizer. Here \(\log M\ll B\) uniformly on the list. Let \(s<r\) be the dimension of the stabilizer. Choose \(g+2\) integral degrees starting at \(\lceil M B^d\rceil\), each obtained by multiplying the preceding degree by a fixed integer greater than \(C_N\) of (4). At every such \(k\), for sufficiently large \(C_3\),
+\[
+ k\ge p^g,\quad kp^2\le MB^c,\quad \log(2k)\ll B .
+\]
+Pullback of degree \(k\) forms through \(f_p X\) now puts \(f_p W\) in \(Z_k(f_pX;G)\). We need not prove these loci proper. The largest component dimension through \(f_p W\) repeats at consecutive levels, possibly with value \(g\). Choose the common component \(W'\) as in \S{}7.2, of dimension \(r'\ge r\), and use the upper degree \(k\) of this pair. The lower degree exceeds \(\deg G\). By (4) and (16),
+\[
+                 (\deg W')k^{r'}\ll B^{N+1}p^{r-s}(\deg W) k^r .
+\]
+For \(r'=r\) this contradicts (8) since \(W'=f_p W\) and \(\beta>N+1\). Otherwise take a component \(U\) of the inverse image in \(G\) containing \(W\). It has dimension \(r'\) and degree at most \(p^{2(g-r')}\deg W'\) by (6), including the case \(W'=G\). By \(\Lambda(W)\le M\) we obtain
+\[
+       B^{d(r'-r)}\le(k/M)^{r'-r}
+            \ll B^{N+1}p^{r-s+2(g-r')}\le B^{N+1+6g\beta}.
+\]
+This contradicts the choice of \(d\). We have proved the cut assertion without assuming that \(W\) itself can be isolated in a low-degree intersection.
+
+\subsection{The degree bookkeeping}
+
+Use the finite list
+\[
+ A_r=(g-r)(c+3)\quad(0\le r\le g),\qquad
+ E_0=0,\qquad E_r-E_{r-1}=A_r+c+1\quad(1\le r\le g).
+\]
+Take \(C_4\ge\max(E_g,A_0+c)\) and \(C_3\) large as above with \(B\ge2\). Begin with the irreducible components of \(V\). A node \(W\) of dimension \(r\) tracks only the points of the theorem lying in \(W\cap V\). Drop nodes with no such points. Give each node the cost
+\[
+                          (\deg W)m^r B^{E_r}.
+\]
+Stop on translates contained in \(V\). On a translate not contained in \(V\), including \(G\) when appropriate, use an original equation of degree at most \(m\) not identically zero on that node. On any nontranslate with \(\Lambda(W)\le mB^{A_r}\) use the cut in \S{}8.1 with \(a=A_r\). Its height threshold covers every tracked point. For either cut pass to all irreducible components of the proper intersection in \(G\). If nonempty they have dimension \(r-1\) by the principal ideal theorem. Their total cost is at most \(B^{-1}\) times the parent\textquotesingle s cost by B\'ezout and the defining increment of \(E_r\). No zero-dimensional node with tracked points needs a cut.
+
+In the remaining case replace \(W\) by one larger irreducible \(U\) witnessing \(\Lambda(W)>mB^{A_r}\) in the maximum, and write \(q=\dim U>r\). Its degree is less than \((\deg W)(mB^{A_r})^{-(q-r)}\). Every increment of \(E\) above \(r\) is at most \(A_r-2\), so the cost ratio is at most \(B^{-2(q-r)}\). This step keeps all tracked points too, although \(U\) may extend outside \(V\).
+
+Let \(T_j\) be the total cost at depth \(j\), of which \(F_j\) is terminal. Then \(T_{j+1}\le (T_j-F_j)/B\), so \(T_j\le B^{-j}T_0\) and \(T_j+\sum_{i<j}F_i\) is nonincreasing. Every retained node costs at least one. Thus the construction terminates with total terminal cost at most \(T_0\).
+
+Each retained terminal translate contains an original small point. The orbit of that point under torsion translations in the connected subgroup has unchanged height and is Zariski dense in the translate. For density one may use the product decomposition and the torsion of all orders in characteristic zero, or compare kernel sizes in the connected subgroup and any proper algebraic subgroup. Thus the union of the terminal translates is exactly \(Z\). Discard repetitions and inclusions. Dropping their weights \(B^{E_r}\) and bounding all initial weights by \(B^{E_g}\) proves (25). The point count follows since each isolated geometric point has degree one. \(\square\)
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+
+\begin{thebibliography}{AV09}
+\bibitem[AD]{AD} F. Amoroso and S. David, Minoration de la hauteur normalis\'ee dans un tore, \emph{J. Inst. Math. Jussieu} 2 (2003), 335--381.
+
+\bibitem[AV09]{AV09} F. Amoroso and E. Viada, Small points on subvarieties of a torus, \emph{Duke Math. J.} 150 (2009), 407--442.
+
+\bibitem[AV12]{AV12} F. Amoroso and E. Viada, Small points on rational subvarieties of tori, \emph{Comment. Math. Helv.} 87 (2012), 355--383.
+
+\bibitem[Car]{Car} M. Carrizosa, Probl\`eme de Lehmer et vari\'et\'es ab\'eliennes CM, \emph{C. R. Acad. Sci. Paris, S\'er. I} 346 (2008), 1219--1224.
+
+\bibitem[CO]{CO} C.-L. Chai and F. Oort, Moduli of abelian varieties and $p$-divisible groups, in \emph{Arithmetic Geometry}, Clay Mathematics Proceedings 8, American Mathematical Society, 2009, 441--536.
+
+\bibitem[Cha]{Cha} M. Chardin, Une majoration de la fonction de Hilbert et ses cons\'equences pour l'interpolation alg\'ebrique, \emph{Bull. Soc. Math. France} 117 (1989), 305--318.
+
+\bibitem[CP]{CP} M. Chardin and P. Philippon, R\'egularit\'e et interpolation, \emph{J. Algebraic Geom.} 8 (1999), 471--481. See also the authors' \emph{Erratum to ``R\'egularit\'e et interpolation''}.
+
+\bibitem[CVV]{CVV} S. Checcoli, F. Veneziano and E. Viada, A sharp Bogomolov-type bound, \emph{New York J. Math.} 18 (2012), 891--910.
+
+\bibitem[DP]{DP} S. David and P. Philippon, Minorations des hauteurs normalis\'ees des sous-vari\'et\'es de vari\'et\'es abeliennes II, \emph{Comment. Math. Helv.} 77 (2002), 639--700.
+
+\bibitem[Gal]{Gal} A. Galateau, Une minoration du minimum essentiel sur les vari\'et\'es ab\'eliennes, \emph{Comment. Math. Helv.} 85 (2010), 775--812.
+
+\bibitem[GM]{GM} A. Galateau and C. Mart\'inez, A bound for the torsion on subvarieties of abelian varieties, \emph{Trans. Amer. Math. Soc.} 377 (2024), 1693--1715. Theorem numbering follows the author copy of 12 October 2017, arXiv:1710.04577v1.
+
+\bibitem[Mil]{Mil} J. S. Milne, Abelian varieties, in \emph{Arithmetic Geometry}, G. Cornell and J. H. Silverman, eds., Springer, 1986, 103--150.
+
+\bibitem[Poo]{Poo} B. Poonen, Mordell--Lang plus Bogomolov, \emph{Invent. Math.} 137 (1999), 413--425.
+
+\bibitem[Rem]{Rem} G. R\'emond, G\'en\'eralisations du probl\`eme de Lehmer et applications \`a la conjecture de Zilber-Pink, \emph{Panoramas et Synth\`eses} 52 (2017), 243--284. Section and theorem numbers follow the September 2011 author text.
+
+\bibitem[Ull]{Ull} E. Ullmo, Positivit\'e et discr\'etion des points alg\'ebriques des courbes, \emph{Ann. of Math.} 147 (1998), 167--179. Corrigendum, \emph{Ann. of Math.} 147 (1998), no. 3, 787.
+
+\bibitem[Zh95]{Zh95} S. Zhang, Small points and adelic metrics, \emph{J. Algebraic Geom.} 4 (1995), 281--300.
+
+\bibitem[Zh98]{Zh98} S.-W. Zhang, Equidistribution of small points on abelian varieties, \emph{Ann. of Math.} 147 (1998), 159--165.
+\end{thebibliography}
+
+\end{document}

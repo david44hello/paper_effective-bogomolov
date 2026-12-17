@@ -1,0 +1,34 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import EffectiveBogomolov
+
+#print axioms EffectiveBogomolov.sec1_1_obstruction_min_exists
+#print axioms EffectiveBogomolov.sec1_1_obstruction_ge_inv
+#print axioms EffectiveBogomolov.sec1_1_eq3_of_eq2
+#print axioms EffectiveBogomolov.sec1_2_log_comparison
+#print axioms EffectiveBogomolov.sec2_1_level_three_torsion_free
+#print axioms EffectiveBogomolov.sec2_2_hilbert_lower_constants
+#print axioms EffectiveBogomolov.sec3_2_rank_bound
+#print axioms EffectiveBogomolov.sec3_3_eq10_counts
+#print axioms EffectiveBogomolov.sec4_3_filtration_full
+#print axioms EffectiveBogomolov.sec4_3_eq_zero_of_associated
+#print axioms EffectiveBogomolov.sec4_3_simultaneous_bases
+#print axioms EffectiveBogomolov.sec4_3_eq13_local_injective
+#print axioms EffectiveBogomolov.sec4_3_associated_detect
+#print axioms EffectiveBogomolov.sec5_2_distinct_weights
+#print axioms EffectiveBogomolov.sec6_2_consecutive_repeat
+#print axioms EffectiveBogomolov.sec6_3_primeCounting_lower
+#print axioms EffectiveBogomolov.sec6_3_usable_prime
+#print axioms EffectiveBogomolov.sec7_exponents
+#print axioms EffectiveBogomolov.sec7_2_equal_dim_contradiction
+#print axioms EffectiveBogomolov.sec7_2_larger_dim_contradiction
+#print axioms EffectiveBogomolov.sec7_2_two_cases
+#print axioms EffectiveBogomolov.sec8_1_exponents
+#print axioms EffectiveBogomolov.sec8_1_larger_dim_contradiction
+#print axioms EffectiveBogomolov.sec8_1_two_cases
+#print axioms EffectiveBogomolov.sec8_2_increment
+#print axioms EffectiveBogomolov.sec8_2_enlarge_ratio
+#print axioms EffectiveBogomolov.sec8_2_cut_ratio
+#print axioms EffectiveBogomolov.sec8_2_cost_recursion
+#print axioms EffectiveBogomolov.sec8_2_constants

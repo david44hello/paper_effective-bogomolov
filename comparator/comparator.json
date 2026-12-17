@@ -1,0 +1,41 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "EffectiveBogomolov",
+  "definition_names": [],
+  "theorem_names": [
+    "EffectiveBogomolov.sec1_1_obstruction_min_exists",
+    "EffectiveBogomolov.sec1_1_obstruction_ge_inv",
+    "EffectiveBogomolov.sec1_1_eq3_of_eq2",
+    "EffectiveBogomolov.sec1_2_log_comparison",
+    "EffectiveBogomolov.sec2_1_level_three_torsion_free",
+    "EffectiveBogomolov.sec2_2_hilbert_lower_constants",
+    "EffectiveBogomolov.sec3_2_rank_bound",
+    "EffectiveBogomolov.sec3_3_eq10_counts",
+    "EffectiveBogomolov.sec4_3_filtration_full",
+    "EffectiveBogomolov.sec4_3_eq_zero_of_associated",
+    "EffectiveBogomolov.sec4_3_simultaneous_bases",
+    "EffectiveBogomolov.sec4_3_eq13_local_injective",
+    "EffectiveBogomolov.sec4_3_associated_detect",
+    "EffectiveBogomolov.sec5_2_distinct_weights",
+    "EffectiveBogomolov.sec6_2_consecutive_repeat",
+    "EffectiveBogomolov.sec6_3_primeCounting_lower",
+    "EffectiveBogomolov.sec6_3_usable_prime",
+    "EffectiveBogomolov.sec7_exponents",
+    "EffectiveBogomolov.sec7_2_equal_dim_contradiction",
+    "EffectiveBogomolov.sec7_2_larger_dim_contradiction",
+    "EffectiveBogomolov.sec7_2_two_cases",
+    "EffectiveBogomolov.sec8_1_exponents",
+    "EffectiveBogomolov.sec8_1_larger_dim_contradiction",
+    "EffectiveBogomolov.sec8_1_two_cases",
+    "EffectiveBogomolov.sec8_2_increment",
+    "EffectiveBogomolov.sec8_2_enlarge_ratio",
+    "EffectiveBogomolov.sec8_2_cut_ratio",
+    "EffectiveBogomolov.sec8_2_cost_recursion",
+    "EffectiveBogomolov.sec8_2_constants"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -23,20 +23,31 @@
 \subjclass[2020]{Primary 11G50; Secondary 11G10, 14G40, 14K15}
 \keywords{effective Bogomolov conjecture, essential minimum, N\'eron--Tate height, abelian varieties, tori, Frobenius, Verschiebung}
 
+\usepackage{xurl}
+\urlstyle{same}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.25319069}{December 17, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/WRASH.MEEMV}{mathpreprints.org/WRASH.MEEMV}
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-Let $A$ be an abelian variety over a number field. The effective Bogomolov problem asks how small the essential minimum of the N\'eron--Tate height can be on a subvariety $V$ of $A$ that is not a translate of an abelian subvariety. Galateau proved a lower bound with a logarithmic loss for transverse $V$, assuming that $A$ has ordinary reduction at a set of primes of positive density. We remove this hypothesis. For every $A$ and every proper transverse irreducible subvariety $V$, the essential minimum is at least $c/(\delta\,(\log(3+\delta))^{C})$, where $\delta$ is the geometric obstruction index of $V$ and $c,C>0$ are effective constants depending only on $A$ and its polarization. In particular the conjectured exponent $1/\operatorname{codim}V$ in the degree of $V$ holds up to logarithms. More generally, let $V$ be an irreducible subvariety of $A\times\mathbb{G}_m^b$ that is proper in the smallest translate $H$ of a connected algebraic subgroup containing it. Then the essential minimum of the sum of the canonical and Weil heights is at least $c/(\delta_H(V)\,(\log(3+\deg H\cdot\max(1,\delta_H(V))))^{C})$, so the degree of the varying translate $H$ enters the numerator. We also bound the weighted degree of the closure of all sufficiently small points on any set cut out by forms of bounded degree. The proof factors multiplication by a good prime through relative Frobenius and uses the whole finite kernel of Verschiebung on the stabilizer, counted with its scheme length even when it has a single geometric point. Elementary steps of the proofs are verified in Lean.\footnotemark
+Let $A$ be an abelian variety over a number field. The effective Bogomolov problem asks how small the essential minimum of the N\'eron--Tate height can be on a subvariety $V$ of $A$ that is not a translate of an abelian subvariety. Galateau proved a lower bound with a logarithmic loss for transverse $V$, assuming that $A$ has ordinary reduction at a set of primes of positive density. We remove this hypothesis. For every $A$ and every proper transverse irreducible subvariety $V$, the essential minimum is at least $c/(\delta\,(\log(3+\delta))^{C})$, where $\delta$ is the geometric obstruction index of $V$ and $c,C>0$ are effective constants depending only on $A$ and its polarization. In particular the conjectured exponent $1/\operatorname{codim}V$ in the degree of $V$ holds up to logarithms. More generally, let $V$ be an irreducible subvariety of $A\times\mathbb{G}_m^b$ that is proper in the smallest translate $H$ of a connected algebraic subgroup containing it. Then the essential minimum of the sum of the canonical and Weil heights is at least $c/(\delta_H(V)\,(\log(3+\deg H\cdot\max(1,\delta_H(V))))^{C})$, so the degree of the varying translate $H$ enters the numerator. We also bound the weighted degree of the closure of all sufficiently small points on any set cut out by forms of bounded degree. The proof factors multiplication by a good prime through relative Frobenius and uses the whole finite kernel of Verschiebung on the stabilizer, counted with its scheme length even when it has a single geometric point.\footnotemark[2]
 \end{abstract}
-\footnotetext{Lean 4 checks selected steps of the proofs: the numerical steps that close the proof of (18) in Section 7 and the cut in Section 8.1, the algebra of (13) from its local data, the choice of the prime in Section 6.3, and the degree bookkeeping of Section 8.2. The geometric inputs, including Proposition 5.1, are not formalized, so Theorems 1 and 2 are not proved in Lean. Checked with lake comparator and, separately, with nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_effective-bogomolov}}
+{\renewcommand{\footnotesize}{\fontsize{5.6}{6.4}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_effective-bogomolov/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-17, 07:58 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25319069}{doi:10.5281/zenodo.25319069} (latest \href{https://doi.org/10.5281/zenodo.25319068}{25319068}) $\cdot$ \href{https://hexagonmath.org/2612.03327}{Hexagon 2612.03327}
+\item \textbf{2026-12-23, 17:00 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25573739}{doi:10.5281/zenodo.25573739} $\cdot$ \href{https://github.com/david44hello/paper_effective-bogomolov/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_effective-bogomolov/tree/v2/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). All 29 checked statements (29 arithmetic, algebraic, and bookkeeping steps from~Sections~1.1, 1.2, 2.1, 2.2, 3.2, 3.3, 4.3, 5.2, 6.2, 6.3, 7.1, 7.2, 8.1, and~8.2, comprising obstruction-index bounds and the implication from display~2 to display~3, logarithm comparison, torsion-freeness of level-3 integral matrices, binomial constants in display~4, the rank bound from display~9, counts behind display~10, commutative-algebra and local-data injectivity steps for display~13, distinct weights mod pM, repeated-dimension pigeonhole, usable prime existence, exponent and large-B contradiction implications for display~18 and the~Section~8.1 cut, and Section~8.2 degree bookkeeping, where statements with explicit local or numerical premises prove implications and do not establish those premises) are proved unconditionally using only Lean's three standard axioms. Theorems~1 and~2, Proposition~5.1, Lemma~7.1, and all geometric inputs (abelian varieties over number fields, Neron--Tate heights, projective degrees and Hilbert functions, abelian schemes over discrete valuation rings, and relative Frobenius and Verschiebung) are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \section{Introduction}
 
@@ -523,7 +534,7 @@ Let \(T_j\) be the total cost at depth \(j\), of which \(F_j\) is terminal. Then
 Each retained terminal translate contains an original small point. The orbit of that point under torsion translations in the connected subgroup has unchanged height and is Zariski dense in the translate. For density one may use the product decomposition and the torsion of all orders in characteristic zero, or compare kernel sizes in the connected subgroup and any proper algebraic subgroup. Thus the union of the terminal translates is exactly \(Z\). Discard repetitions and inclusions. Dropping their weights \(B^{E_r}\) and bounding all initial weights by \(B^{E_g}\) proves (25). The point count follows since each isolated geometric point has degree one. \(\square\)
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{AV09}
 \bibitem[AD]{AD} F. Amoroso and S. David, Minoration de la hauteur normalis\'ee dans un tore, \emph{J. Inst. Math. Jussieu} 2 (2003), 335--381.

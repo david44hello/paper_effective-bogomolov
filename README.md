@@ -1,10 +1,14 @@
 # Effective Bogomolov Conjecture Proved for Every Abelian Variety, up to Logarithms
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v201` (December 17, 2026)  
-**Zenodo Concept DOI:** [10.5281/zenodo.25319068](https://doi.org/10.5281/zenodo.25319068)
+**Version:** v2  
+**Permanent record:** https://mathpreprints.org/WRASH.MEEMV  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25573739  
+**Hexagon Math:** https://hexagonmath.org/2612.03327  
+**Preprint (Zenodo, all versions):** https://doi.org/10.5281/zenodo.25319068  
+**Cryptographic Timestamps:** https://github.com/david44hello/paper_effective-bogomolov/tree/main/timestamps
 
-This repository contains the frozen manuscript (`v201`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Effective Bogomolov Conjecture Proved for Every Abelian Variety, up to Logarithms*.
+This repository contains the frozen manuscript (`v2`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Effective Bogomolov Conjecture Proved for Every Abelian Variety, up to Logarithms*.
 
 ## Summary
 
@@ -14,15 +18,15 @@ For every abelian variety `A` over a number field and every proper transverse ir
 
 | Path | Description |
 | --- | --- |
-| `paper/effective_bogomolov_v201.pdf` | Frozen `v201` manuscript PDF (17 pages) |
-| `paper/effective_bogomolov.tex` | Public LaTeX source for `v201` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`EffectiveBogomolov`, `22` unconditional `PROVED` + `7` conditional `PROVED GIVEN` = `29` mapped declarations, `0` custom axioms) |
+| `paper/effective_bogomolov_v2.pdf` | Frozen `v2` manuscript PDF (17 pages) |
+| `paper/effective_bogomolov_v2.tex` | Public LaTeX source for `v2` |
+| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`EffectiveBogomolov`, 29 checked declarations in `CLAIM_MAP.tsv`; see Lean 4 Verification below) |
 | `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
 | `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **Scope (`22` unconditional `PROVED` + `7` conditional `PROVED GIVEN` = `29` mapped declarations, `0` custom axioms; Theorems 1 and 2 and Proposition 5.1 kept in paper):** Selected steps of the proofs are verified in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) and checked with `lake comparator` and `nanoda 0.4.32`, including the numerical steps closing (18) in Section 7 and the cut in Section 8.1, the algebra of (13) from its local data, the choice of prime in Section 6.3, and the degree bookkeeping of Section 8.2. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
+Lean 4 source: https://github.com/david44hello/paper_effective-bogomolov/tree/v2/lean (checked with `lake comparator` using `nanoda` 0.4.32). All 29 checked statements (29 arithmetic, algebraic, and bookkeeping steps from Sections 1.1, 1.2, 2.1, 2.2, 3.2, 3.3, 4.3, 5.2, 6.2, 6.3, 7.1, 7.2, 8.1, and 8.2, comprising obstruction-index bounds and the implication from display 2 to display 3, logarithm comparison, torsion-freeness of level-3 integral matrices, binomial constants in display 4, the rank bound from display 9, counts behind display 10, commutative-algebra and local-data injectivity steps for display 13, distinct weights mod pM, repeated-dimension pigeonhole, usable prime existence, exponent and large-B contradiction implications for display 18 and the Section 8.1 cut, and Section 8.2 degree bookkeeping, where statements with explicit local or numerical premises prove implications and do not establish those premises) are proved unconditionally using only Lean's three standard axioms. Theorems 1 and 2, Proposition 5.1, Lemma 7.1, and all geometric inputs (abelian varieties over number fields, Neron–Tate heights, projective degrees and Hilbert functions, abelian schemes over discrete valuation rings, and relative Frobenius and Verschiebung) are not formalized as stated.
 
 ## How to Verify
 

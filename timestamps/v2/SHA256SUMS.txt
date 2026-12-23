@@ -1,0 +1,2 @@
+1b10d2dde03e5f5977f093659ae76b56349434a25062bdd9026b17fc84862794  effective_bogomolov_v2_frozen.pdf
+edd0490696a94f5bbf8079da18790c008ca8fc6465dc8ba013b607a3af873a67  effective_bogomolov_v2_source.zip
